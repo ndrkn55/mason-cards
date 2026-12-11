@@ -1,6 +1,6 @@
 # Mason's Cards admin
 
-Open `https://ndrkn55.github.io/mason-cards/admin/` and paste the admin key.
+Open `https://deuceboyzcards.com/admin/` and paste the admin key.
 Add cards (with a photo), edit prices, mark sold, delete. Changes go live about a minute after saving.
 
 ## Make the admin key (one time)
