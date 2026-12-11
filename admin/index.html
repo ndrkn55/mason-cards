@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin | Mason's Cards</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="top"><b>Mason's Cards · Admin</b><span class="grow"></span><a href="../" target="_blank">View site</a><button id="logout" class="link hidden">Log out</button></header>
+<div id="toast" class="toast hidden"></div>
+
+<main id="login" class="wrap narrow hidden">
+  <h1>Log in</h1>
+  <p>Paste your admin key. It stays on this device only. See <a href="README.md">setup steps</a> if you don't have one.</p>
+  <input id="tok" type="password" placeholder="Admin key (github_pat_...)" autocomplete="off">
+  <button id="loginBtn" class="btn">Log in</button>
+  <p id="loginErr" class="err"></p>
+</main>
+
+<main id="dash" class="wrap hidden">
+  <div class="bar">
+    <input id="q" type="search" placeholder="Search cards">
+    <select id="flt"><option value="all">All</option><option value="live">For sale</option><option value="sold">Sold</option></select>
+    <button id="addBtn" class="btn">+ Add card</button>
+  </div>
+  <div id="sum" class="sum"></div>
+  <div id="list"></div>
+</main>
+
+<div id="modal" class="modal hidden"><form id="form" class="sheet">
+  <h2 id="fTitle">Add card</h2>
+  <label class="photo">Photo of the slab
+    <input id="fImg" type="file" accept="image/*"><img id="fPrev" alt="" class="hidden">
+  </label>
+  <div class="grid">
+    <label>Player<input id="fPlayer" required></label>
+    <label>Team<input id="fTeam"></label>
+    <label>Year<input id="fYear" type="number" required></label>
+    <label>Brand / set<input id="fBrand" required placeholder="Donruss Optic"></label>
+    <label>Card number<input id="fNumber" placeholder="12"></label>
+    <label>Variant<input id="fVariant" placeholder="Downtown, Gold Prizm, Auto..."></label>
+    <label>PSA grade<select id="fGrade"></select></label>
+    <label>PSA cert number<input id="fCert" required inputmode="numeric"></label>
+    <label>Sport<select id="fSport"><option>Football</option><option>Basketball</option><option>Baseball</option><option>Hockey</option><option>Other</option></select></label>
+    <label>Serial # (like 35/50)<input id="fSerial"></label>
+    <label>Price ($) &mdash; blank = make an offer<input id="fPrice" type="number" min="0" step="1" inputmode="numeric"></label>
+  </div>
+  <div class="checks">
+    <label><input id="fRookie" type="checkbox"> Rookie card</label>
+    <label><input id="fAuto" type="checkbox"> Autograph</label>
+    <label><input id="fFirm" type="checkbox"> Price is firm</label>
+    <label><input id="fSold" type="checkbox"> Sold</label>
+  </div>
+  <p id="fErr" class="err"></p>
+  <div class="row"><button type="button" id="fCancel" class="btn ghost">Cancel</button><button id="fSave" class="btn">Save</button></div>
+</form></div>
+<script src="admin.js"></script>
+</body>
+</html>

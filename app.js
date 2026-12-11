@@ -149,7 +149,7 @@ function route(){
 $('#searchForm').addEventListener('submit',e=>{e.preventDefault();st.q=$('#q').value.trim();go('#/shop')});
 window.addEventListener('hashchange',route);
 
-fetch('cards.json').then(r=>r.json()).then(d=>{
+fetch('cards.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
   cards=d;
   $('#shopName').textContent=S.name||"Mason's Cards";$('#shopName2').textContent=S.name||"Mason's Cards";$('#tagline').textContent=S.tagline||'';
   chips();route();
