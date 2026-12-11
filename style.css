@@ -98,3 +98,5 @@ main{max-width:1400px;margin:0 auto;padding:22px 24px 60px}
  .detail{grid-template-columns:1fr;gap:18px}.dimg{position:static;padding:16px}.dimg img{max-height:60vh}
  .hide-m{display:none}.row .card{flex-basis:160px}
 }
+
+.firm{font-size:.6em;font-weight:600;text-transform:uppercase;letter-spacing:.06em;opacity:.7;margin-left:4px}

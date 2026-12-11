@@ -13,7 +13,7 @@ const brandKey=c=>c.brand.replace(/ (Chrome|Mega Box|Optic)$/,'').trim();
 const certUrl=c=>'https://www.psacard.com/cert/'+c.cert;
 
 function cardHtml(c){
-  const price=c.sold?'<div class="pr offer">Sold</div>':(c.price!=null?`<div class="pr">${money(c.price)}</div>`:'<div class="pr offer">Make an offer</div>');
+  const price=c.sold?'<div class="pr offer">Sold</div>':(c.price!=null?`<div class="pr">${money(c.price)}${c.firm?' <small class="firm">firm</small>':''}</div>`:'<div class="pr offer">Make an offer</div>');
   return `<a class="card" href="#/card/${c.id}">
     <div class="imgwrap"><img src="${c.img}" alt="${esc(title(c))} PSA ${c.grade}">
       <span class="badge ${c.grade===10?'g10':''}">PSA ${c.grade}</span>
@@ -108,34 +108,33 @@ function detail(id){
   const i=cards.indexOf(c);
   const same=cards.filter(x=>x.player.split(' / ')[0]===c.player.split(' / ')[0]&&x.id!==c.id);
   const more=same.length?same:cards.filter(x=>x.sport===c.sport&&x.id!==c.id).slice(0,6);
-  const price=c.sold?'<div class="price offer">Sold</div>':(c.price!=null?`<div class="price">${money(c.price)}</div>`:'<div class="price offer">Price: make an offer</div>');
+  const price=c.sold?'<div class="price offer">Sold</div>':(c.price!=null?`<div class="price">${money(c.price)}${c.firm?' <small class="firm">firm</small>':''}</div>`:'<div class="price offer">Price: make an offer</div>');
   const subject=encodeURIComponent('Interested in '+title(c)+' PSA '+c.grade+' (cert '+c.cert+')');
   const body=encodeURIComponent('Hi Mason,\n\nI am interested in this card: '+title(c)+(c.variant?' '+c.variant:'')+', PSA '+c.grade+', cert '+c.cert+'.\n\nMy offer / question:\n');
-  const hasContact=S.contactEmail||S.contactPhone;
+  const igUrl='https://ig.me/m/'+(S.instagram||'');
   app.innerHTML=`<div class="crumb"><a href="#/">Home</a> / <a href="#/shop">Shop</a> / ${esc(c.sport)} / ${esc(c.player)}</div>
   <div class="detail"><div class="dimg"><img id="big" src="${c.img}" alt="${esc(title(c))} PSA ${c.grade}"></div>
   <div class="dinfo"><h1>${esc(title(c))}</h1><div class="sub">${esc(sub(c))}${c.team?' · '+esc(c.team):''}</div>
    ${price}
    <div class="gradebox"><span class="gnum ${c.grade===10?'g10':''}">${c.grade}</span><div><b>PSA ${c.grade} ${esc(c.gradeLabel)}</b><small>Graded by PSA · cert ${esc(c.cert)}</small></div></div>
-   <div class="cta">${c.sold?'':(S.contactEmail?`<a class="btn" href="mailto:${esc(S.contactEmail)}?subject=${subject}&body=${body}">${c.price!=null?'Buy this card':'Make an offer'}</a>`:`<button class="btn" id="ask">${c.price!=null?'Buy this card':'Make an offer'}</button>`)}
+   <div class="cta">${c.sold?'':`<a class="btn" href="${igUrl}" target="_blank" rel="noopener" id="ask">${c.price!=null?'Buy this card':'Make an offer'} on Instagram</a>`}
     <a class="btn ghost" href="${certUrl(c)}" target="_blank" rel="noopener">Verify cert on PSA</a></div>
-   ${hasContact?`<div class="note">${S.contactPhone?'Text or call '+esc(S.contactPhone)+'. ':''}${S.shippingNote?esc(S.shippingNote):''}</div>`:`<div class="note">${esc(S.shippingNote||'')}</div>`}
+   <div class="note">DM @${esc(S.instagram)} on Instagram. ${esc(S.paymentNote||'')} ${esc(S.shippingNote||'')}</div>
    <table class="specs"><tr><th>Player</th><td>${esc(c.player)}</td></tr><tr><th>Team</th><td>${esc(c.team||'')}</td></tr><tr><th>Year</th><td>${c.year}</td></tr><tr><th>Set</th><td>${esc(c.brand)}</td></tr>
    <tr><th>Card number</th><td>#${esc(c.number)}</td></tr>${c.variant?`<tr><th>Variant</th><td>${esc(c.variant)}</td></tr>`:''}
    <tr><th>Grade</th><td>PSA ${c.grade} ${esc(c.gradeLabel)}</td></tr><tr><th>PSA cert</th><td><a href="${certUrl(c)}" target="_blank" rel="noopener">${esc(c.cert)}</a></td></tr>
    <tr><th>Rookie card</th><td>${c.rookie?'Yes':'No'}</td></tr><tr><th>Autograph</th><td>${c.auto?'Yes':'No'}</td></tr>${c.serial?`<tr><th>Serial number</th><td>${esc(c.serial)}</td></tr>`:''}</table></div></div>
   <div class="sec"><h2>${same.length?'More '+esc(c.player.split(' / ')[0]):'More '+esc(c.sport)}</h2><a href="#/shop">All cards</a></div><div class="row">${more.map(cardHtml).join('')}</div>`;
   $('#big').onclick=()=>{const d=document.createElement('div');d.className='lb';d.innerHTML=`<img src="${c.img}" alt="">`;d.onclick=()=>d.remove();document.body.appendChild(d)};
-  if($('#ask'))$('#ask').onclick=()=>toast('Contact details are coming soon. Ask Mason directly.');
   document.title=title(c)+' PSA '+c.grade+" | "+(S.name||'Cards');
 }
 
 function about(){
   app.innerHTML=`<div class="prose"><h1>Selling &amp; shipping</h1>
-  <h2>How it works</h2><ol><li>Pick a card and press <b>Make an offer</b> (or <b>Buy this card</b> when a price is listed).</li><li>Mason confirms the price and how you want to pay.</li><li>The card ships after payment.</li></ol>
+  <h2>How it works</h2><ol><li>Pick a card and press <b>Make an offer</b> (or <b>Buy this card</b> when a price is listed).</li><li>Send Mason a DM on Instagram (@deuceboyzcards). He confirms the card is available and sends payment details.</li><li>Pay by Cash App or Zelle. The card ships after payment.</li></ol>
   <h2>Every card is graded</h2><p>All ${cards.length} cards are in PSA slabs. Each page shows the PSA cert number and a link to check it on PSA's own site, so you can see the grade for yourself.</p>
-  <h2>Shipping</h2><p>${esc(S.shippingNote||'')}</p>
-  <h2>Questions</h2><p>${S.contactEmail?'Email '+esc(S.contactEmail)+'.':'Contact details are coming soon.'} ${S.contactPhone?'Phone: '+esc(S.contactPhone)+'.':''}</p></div>`;
+  <h2>Payment &amp; shipping</h2><p>${esc(S.paymentNote||'')} ${esc(S.shippingNote||'')}</p>
+  <h2>Questions</h2><p>DM <a href="https://ig.me/m/${esc(S.instagram)}" target="_blank" rel="noopener">@${esc(S.instagram)}</a> on Instagram.</p></div>`;
 }
 
 function go(h){if(location.hash===h)route();else location.hash=h}

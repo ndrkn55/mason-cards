@@ -15,7 +15,7 @@
   "auto": false,
   "rookie": false,
   "serial": null,
-  "price": null,
+  "price": 500,
   "sold": false
  },
  {
@@ -34,7 +34,7 @@
   "auto": false,
   "rookie": false,
   "serial": null,
-  "price": null,
+  "price": 900,
   "sold": false
  },
  {
@@ -53,7 +53,7 @@
   "auto": false,
   "rookie": false,
   "serial": null,
-  "price": null,
+  "price": 950,
   "sold": false
  },
  {
@@ -72,7 +72,7 @@
   "auto": false,
   "rookie": false,
   "serial": null,
-  "price": null,
+  "price": 1000,
   "sold": false
  },
  {
@@ -91,7 +91,7 @@
   "auto": false,
   "rookie": true,
   "serial": null,
-  "price": null,
+  "price": 1000,
   "sold": false
  },
  {
@@ -110,7 +110,7 @@
   "auto": true,
   "rookie": true,
   "serial": "229/299",
-  "price": null,
+  "price": 1700,
   "sold": false
  },
  {
@@ -129,7 +129,7 @@
   "auto": false,
   "rookie": false,
   "serial": null,
-  "price": null,
+  "price": 1600,
   "sold": false
  },
  {
@@ -148,7 +148,7 @@
   "auto": false,
   "rookie": false,
   "serial": null,
-  "price": null,
+  "price": 2400,
   "sold": false
  },
  {
@@ -167,7 +167,7 @@
   "auto": false,
   "rookie": false,
   "serial": null,
-  "price": null,
+  "price": 400,
   "sold": false
  },
  {
@@ -186,7 +186,7 @@
   "auto": true,
   "rookie": true,
   "serial": null,
-  "price": null,
+  "price": 120,
   "sold": false
  },
  {
@@ -205,7 +205,7 @@
   "auto": false,
   "rookie": true,
   "serial": null,
-  "price": null,
+  "price": 50,
   "sold": false
  },
  {
@@ -224,7 +224,7 @@
   "auto": false,
   "rookie": true,
   "serial": "35/50",
-  "price": null,
+  "price": 300,
   "sold": false
  },
  {
@@ -243,7 +243,7 @@
   "auto": false,
   "rookie": true,
   "serial": null,
-  "price": null,
+  "price": 300,
   "sold": false
  },
  {
@@ -262,7 +262,7 @@
   "auto": false,
   "rookie": true,
   "serial": null,
-  "price": null,
+  "price": 650,
   "sold": false
  },
  {
@@ -281,7 +281,7 @@
   "auto": false,
   "rookie": true,
   "serial": null,
-  "price": null,
+  "price": 500,
   "sold": false
  },
  {
@@ -300,7 +300,7 @@
   "auto": false,
   "rookie": true,
   "serial": null,
-  "price": null,
+  "price": 725,
   "sold": false
  },
  {
@@ -319,7 +319,7 @@
   "auto": false,
   "rookie": false,
   "serial": null,
-  "price": null,
+  "price": 650,
   "sold": false
  },
  {
@@ -338,7 +338,7 @@
   "auto": false,
   "rookie": false,
   "serial": null,
-  "price": null,
+  "price": 775,
   "sold": false
  },
  {
@@ -357,7 +357,7 @@
   "auto": false,
   "rookie": true,
   "serial": null,
-  "price": null,
+  "price": 700,
   "sold": false
  },
  {
@@ -376,7 +376,7 @@
   "auto": false,
   "rookie": true,
   "serial": null,
-  "price": null,
+  "price": 1200,
   "sold": false
  },
  {
@@ -395,7 +395,7 @@
   "auto": true,
   "rookie": false,
   "serial": "186/199",
-  "price": null,
+  "price": 400,
   "sold": false
  },
  {
@@ -414,7 +414,7 @@
   "auto": true,
   "rookie": false,
   "serial": "075/499",
-  "price": null,
+  "price": 300,
   "sold": false
  },
  {
@@ -433,8 +433,9 @@
   "auto": false,
   "rookie": true,
   "serial": null,
-  "price": null,
-  "sold": false
+  "price": 800,
+  "sold": false,
+  "firm": true
  },
  {
   "id": "card_24",
@@ -452,8 +453,9 @@
   "auto": false,
   "rookie": true,
   "serial": null,
-  "price": null,
-  "sold": false
+  "price": 800,
+  "sold": false,
+  "firm": true
  },
  {
   "id": "card_25",
@@ -471,7 +473,7 @@
   "auto": false,
   "rookie": false,
   "serial": null,
-  "price": null,
+  "price": 1300,
   "sold": false
  },
  {
@@ -490,7 +492,7 @@
   "auto": true,
   "rookie": false,
   "serial": null,
-  "price": null,
+  "price": 300,
   "sold": false
  },
  {
@@ -509,7 +511,7 @@
   "auto": true,
   "rookie": true,
   "serial": null,
-  "price": null,
+  "price": 100,
   "sold": false
  },
  {
@@ -528,7 +530,7 @@
   "auto": false,
   "rookie": false,
   "serial": null,
-  "price": null,
+  "price": 75,
   "sold": false
  },
  {
@@ -547,7 +549,7 @@
   "auto": false,
   "rookie": false,
   "serial": null,
-  "price": null,
+  "price": 400,
   "sold": false
  },
  {
@@ -585,7 +587,7 @@
   "auto": false,
   "rookie": false,
   "serial": null,
-  "price": null,
+  "price": 600,
   "sold": false
  },
  {
@@ -604,7 +606,8 @@
   "auto": false,
   "rookie": true,
   "serial": null,
-  "price": null,
-  "sold": false
+  "price": 425,
+  "sold": false,
+  "firm": true
  }
 ]

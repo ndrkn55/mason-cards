@@ -4,6 +4,8 @@ window.SHOP = {
   tagline: "PSA-graded football & basketball cards",
   // Where offers and questions go. Fill one or both; blank = the contact button shows a "coming soon" note.
   contactEmail: "",
+  instagram: "deuceboyzcards",
+  paymentNote: "Payment by Cash App or Zelle.",
   contactPhone: "",
-  shippingNote: "Ships in a bubble mailer with a top loader inside a box. Tracked. Ask about combined shipping."
+  shippingNote: "Shipping is $4 per order. Ships in a bubble mailer."
 };
